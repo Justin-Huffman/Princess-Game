@@ -174,7 +174,7 @@ public class WallRunning : MonoBehaviour
         wallRunTimer = 0;
 
         // reset camera effects
-        Cam.DoFov(80f);
+        Cam.DoFov(60f);
         Cam.DoTilt(0f);
 
         rb.useGravity = true;
