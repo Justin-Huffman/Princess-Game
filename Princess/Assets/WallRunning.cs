@@ -134,7 +134,7 @@ public class WallRunning : MonoBehaviour
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
 
         // apply camera effects
-        Cam.DoFov(90f);
+        Cam.DoFov(75f);
         if (wallLeft) Cam.DoTilt(-5f);
         if (wallRight) Cam.DoTilt(5f);
     }

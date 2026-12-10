@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+
+[RequireComponent(typeof(AudioSource))]
 public class WeaponS : MonoBehaviour
 {
     [SerializeField] private float Range = 70.0f;
@@ -7,16 +9,25 @@ public class WeaponS : MonoBehaviour
 
     [SerializeField] private bool IsSemiAutomatic = false;
 
-    [SerializeField] private float ShootDelay = 0.3f;
+    [SerializeField] private float ShootDelay = 1.6f;
     private float nextShootTime;
 
     private Camera mainCamera;
     private InputAction inputAction;
 
+    [SerializeField] private AudioClip ShootSound;
+    private AudioSource audioSource;
+
+    [SerializeField] private ParticleSystem MuzzleFlash;
+
+    [SerializeField] private GameObject ImpactEffect;
+
     private void Start()
     {
         mainCamera = GetComponentInParent<Camera>();
         inputAction = InputSystem.actions.FindAction("Attack");
+
+        audioSource = GetComponent<AudioSource>();
 
         inputAction.started += OnAttackButtonPressed;
     }
@@ -44,11 +55,18 @@ public class WeaponS : MonoBehaviour
         if (Time.time < nextShootTime)
             return;
 
+            audioSource.pitch = Random.Range(0.67f, 1.05f);
+            audioSource.PlayOneShot(ShootSound);
+            MuzzleFlash.Play();
+
         nextShootTime = Time.time + ShootDelay;
 
         RaycastHit hit;
         if (Physics.Raycast(mainCamera.transform.position, mainCamera.transform.forward, out hit, Range, LayerMask))
         {
+            GameObject impact = Instantiate(ImpactEffect, hit.point, Quaternion.LookRotation(hit.normal));
+            Destroy(impact, 1.0f);
+
             if (hit.collider.TryGetComponent(out TargetPH target))
             {
                 Debug.Log($"Hit target {target.name}");

@@ -50,6 +50,8 @@ public class PlayerMove : MonoBehaviour
     float horizontalInput;
     float verticalInput;
 
+    public PlayerCam Cam;
+
     Vector3 moveDirection;
 
     Rigidbody rb;
@@ -159,18 +161,24 @@ public class PlayerMove : MonoBehaviour
         {
             state = MovementState.crouching;
             desiredMoveSpeed = crouchSpeed;
+
+            Cam.DoFov(60f);
         }
         // Mode - Sprinting
         if (grounded && Input.GetKey(sprintKey))
         {
             state = MovementState.sprinting;
             desiredMoveSpeed = sprintSpeed;
+            
+            Cam.DoFov(65f);
         }
         // Mode - Walking
         else if (grounded)
         {
             state = MovementState.walking;
             desiredMoveSpeed = walkSpeed;
+
+            Cam.DoFov(60f);
         }
         // Mode - Air
         else

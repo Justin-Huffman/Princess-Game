@@ -7,6 +7,7 @@ public class Sliding : MonoBehaviour
     public Transform playerObj;
     private Rigidbody rb;
     private PlayerMove pm;
+    public PlayerCam Cam;
 
     [Header("Sliding")]
     public float maxSlideTime;
@@ -56,6 +57,8 @@ public class Sliding : MonoBehaviour
         rb.AddForce(Vector3.down * 5f, ForceMode.Impulse);
 
         slideTimer = maxSlideTime;
+
+        Cam.DoFov(70f);
     }
 
     private void SlidingMovement()
@@ -86,6 +89,8 @@ public class Sliding : MonoBehaviour
         pm.sliding = false;
 
         playerObj.localScale = new Vector3(playerObj.localScale.x, startYScale, playerObj.localScale.z);
+
+        Cam.DoFov(60f);
     }
 
     }
