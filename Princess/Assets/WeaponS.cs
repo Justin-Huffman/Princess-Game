@@ -10,6 +10,8 @@ public class WeaponS : MonoBehaviour
     [SerializeField] private bool IsSemiAutomatic = false;
 
     [SerializeField] private float ShootDelay = 1.6f;
+
+    [SerializeField] private GameObject shotgun;
     private float nextShootTime;
 
     private Camera mainCamera;
@@ -22,12 +24,15 @@ public class WeaponS : MonoBehaviour
 
     [SerializeField] private GameObject ImpactEffect;
 
+    private Animator shotgunAnimator;
+
     private void Start()
     {
         mainCamera = GetComponentInParent<Camera>();
         inputAction = InputSystem.actions.FindAction("Attack");
 
         audioSource = GetComponent<AudioSource>();
+        shotgunAnimator = shotgun.GetComponent<Animator>();
 
         inputAction.started += OnAttackButtonPressed;
     }
@@ -58,6 +63,9 @@ public class WeaponS : MonoBehaviour
             audioSource.pitch = Random.Range(0.67f, 1.05f);
             audioSource.PlayOneShot(ShootSound);
             MuzzleFlash.Play();
+            Animator shotgunAnimator = shotgun.GetComponent<Animator>();
+            shotgunAnimator.Play("ShotgunFire", 0, 0f);
+
 
         nextShootTime = Time.time + ShootDelay;
 
