@@ -17,6 +17,8 @@ public class WeaponS : MonoBehaviour
     private Camera mainCamera;
     private InputAction inputAction;
 
+    private InputAction inspectAction;
+
     [SerializeField] private AudioClip ShootSound;
     private AudioSource audioSource;
 
@@ -30,17 +32,22 @@ public class WeaponS : MonoBehaviour
     {
         mainCamera = GetComponentInParent<Camera>();
         inputAction = InputSystem.actions.FindAction("Attack");
+        inspectAction = InputSystem.actions.FindAction("Inspect Held");
 
         audioSource = GetComponent<AudioSource>();
         shotgunAnimator = shotgun.GetComponent<Animator>();
 
         inputAction.started += OnAttackButtonPressed;
+        inspectAction.started += OnInspectButtonPressed;
     }
 
     private void Update()
     {
         if (!IsSemiAutomatic && inputAction.IsPressed())
             Shoot();
+
+        if (inspectAction.IsPressed())
+            InspectWeapon();
     }
 
 
@@ -50,9 +57,21 @@ public class WeaponS : MonoBehaviour
             Shoot();
     }
 
+    private void OnInspectButtonPressed(InputAction.CallbackContext _)
+    {
+        InspectWeapon();
+    }
+
     private void OnDestroy()
     {
         inputAction.started -= OnAttackButtonPressed;
+        inspectAction.started -= OnInspectButtonPressed;
+    }
+
+    private void InspectWeapon()
+    {
+        Animator shotgunAnimator = shotgun.GetComponent<Animator>();
+        shotgunAnimator.Play("ShotgunInspect", 0, 0f);
     }
 
     private void Shoot()
